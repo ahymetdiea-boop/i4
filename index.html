@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Жоғалған Адамдарды Іздеу - Стартап</title>
+    <style>
+        /* Жалпы сайт стилі */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f7f6;
+            color: #333;
+        }
+        header {
+            background-color: #2c3e50;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        nav {
+            display: flex;
+            justify-content: center;
+            background-color: #34495e;
+        }
+        nav button {
+            background: none;
+            border: none;
+            color: white;
+            padding: 15px 30px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+        nav button:hover, nav button.active {
+            background-color: #1abc9c;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 30px auto;
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        .page {
+            display: none;
+        }
+        .page.active {
+            display: block;
+        }
+        h2 {
+            color: #2c3e50;
+            text-align: center;
+        }
+
+        /* 1-бет: Басты бет (Файл салу) */
+        .upload-section {
+            text-align: center;
+            padding: 50px 0;
+        }
+        .upload-section h3 {
+            font-size: 28px;
+            color: #27ae60;
+        }
+        .upload-btn {
+            display: inline-block;
+            font-size: 60px;
+            color: white;
+            background-color: #e74c3c;
+            border-radius: 50%;
+            width: 100px;
+            height: 100px;
+            line-height: 95px;
+            text-align: center;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(231, 76, 60, 0.4);
+            transition: 0.3s;
+        }
+        .upload-btn:hover {
+            transform: scale(1.1);
+            background-color: #c0392b;
+        }
+        input[type="file"] {
+            display: none;
+        }
+
+        /* 2-бет: База (Адамдар тізімі) */
+        .person-card {
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            display: flex;
+            gap: 20px;
+            background-color: #fff;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        .person-photo {
+            width: 150px;
+            height: 200px;
+            background-color: #ecf0f1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #7f8c8d;
+            border-radius: 5px;
+            font-size: 14px;
+            text-align: center;
+        }
+        .person-info p {
+            margin: 5px 0;
+        }
+        .person-info strong {
+            color: #2980b9;
+        }
+
+        /* 3-бет: Қолдау */
+        .support-section {
+            text-align: center;
+            line-height: 1.6;
+        }
+        .support-box {
+            background-color: #e8f8f5;
+            border-left: 5px solid #1abc9c;
+            padding: 20px;
+            margin-top: 20px;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Үміт сәулесі - Іздеу қызметі</h1>
+    </header>
+
+    <nav>
+        <button class="tab-link active" onclick="openPage(event, 'page1')">Хабарлау</button>
+        <button class="tab-link" onclick="openPage(event, 'page2')">Іздеу базасы</button>
+        <button class="tab-link" onclick="openPage(event, 'page3')">Қолдау</button>
+    </nav>
+
+    <div class="container">
+        
+        <div id="page1" class="page active">
+            <div class="upload-section">
+                <h3>Іздеген адам міндетті түрде табылады!</h3>
+                <p>Егер сіз жоғалған адам туралы ақпарат білсеңіз немесе іздеу жариялағыңыз келсе, фото, видео немесе құжаттарды төмендегі плюс (+) батырмасын басып жүктеңіз.</p>
+                
+                <label for="file-upload" class="upload-btn">+</label>
+                <input type="file" id="file-upload" multiple accept="image/*,video/*,.pdf,.doc,.docx">
+                <p style="margin-top: 15px; color: #7f8c8d; font-size: 14px;">(Файлдарды таңдау үшін басыңыз)</p>
+            </div>
+        </div>
+
+        <div id="page2" class="page">
+            <h2>Жоғалған адамдар базасы</h2>
+            
+            <div class="person-card">
+                <div class="person-photo">
+                    [Фото осында тұрады]
+                </div>
+                <div class="person-info">
+                    <h3 style="margin-top: 0;">Ахметов Серік</h3>
+                    <p><strong>Бойы:</strong> 175 см | <strong>Салмағы:</strong> 70 кг</p>
+                    <p><strong>Жоғалған күні:</strong> 15 Қазан 2026 жыл</p>
+                    <p><strong>Жоғалған жері:</strong> Орталық саябақ маңы, автобус аялдамасы.</p>
+                    <p><strong>Киген киімдері:</strong> Қара көк түсті куртка, сұр джинсы, қара кроссовка, басында қара кепка болған.</p>
+                    <p><strong>Ерекше белгілері:</strong> Оң жақ щегінде кішкентай меңі бар.</p>
+                </div>
+            </div>
+
+            <div class="person-card">
+                <div class="person-photo">
+                    [Фото осында тұрады]
+                </div>
+                <div class="person-info">
+                    <h3 style="margin-top: 0;">Оспанова Айжан</h3>
+                    <p><strong>Бойы:</strong> 160 см | <strong>Салмағы:</strong> 55 кг</p>
+                    <p><strong>Жоғалған күні:</strong> 18 Қазан 2026 жыл</p>
+                    <p><strong>Жоғалған жері:</strong> "Достық" сауда үйінің жанынан соңғы рет көрінген.</p>
+                    <p><strong>Киген киімдері:</strong> Ақ түсті пальто, қара шалбар, мойнында қызыл шарф.</p>
+                    <p><strong>Ерекше белгілері:</strong> Шашы ұзын, қара түсті.</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="page3" class="page">
+            <div class="support-section">
+                <h2>Психологиялық және құқықтық қолдау</h2>
+                <p>Жақыныңызды жоғалту – өте ауыр сынақ. Сіз жалғыз емессіз, біздің мақсатымыз сізге барынша көмектесу.</p>
+                
+                <div class="support-box">
+                    <h3>Қандай қадамдар жасау керек?</h3>
+                    <ul style="text-align: left; display: inline-block;">
+                        <li>Міндетті түрде полицияға (102) хабарласып, арыз қалдырыңыз. Үш күн күтудің қажеті жоқ!</li>
+                        <li>Еріктілер (волонтерлар) ұйымдарына хабарласыңыз.</li>
+                        <li>Әлеуметтік желілерде барынша көп ақпарат таратыңыз.</li>
+                    </ul>
+                </div>
+
+                <div class="support-box" style="background-color: #fcf3cf; border-left-color: #f1c40f;">
+                    <h3>Жедел желі нөмірлері:</h3>
+                    <p><strong>Полиция:</strong> 102</p>
+                    <p><strong>Психологиялық көмек (тегін):</strong> 111 немесы 150</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        function openPage(evt, pageName) {
+            var i, page, tablinks;
+            page = document.getElementsByClassName("page");
+            for (i = 0; i < page.length; i++) {
+                page[i].style.display = "none";
+            }
+            tablinks = document.getElementsByClassName("tab-link");
+            for (i = 0; i < tablinks.length; i++) {
+                tablinks[i].className = tablinks[i].className.replace(" active", "");
+            }
+            document.getElementById(pageName).style.display = "block";
+            evt.currentTarget.className += " active";
+        }
+    </script>
+
+</body>
+</html>
